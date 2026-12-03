@@ -1,3 +1,0 @@
-[submodule "files/LedgerHQ_udev-rules_repo"]
-	path = files/LedgerHQ_udev-rules_repo
-	url = https://github.com/LedgerHQ/udev-rules.git

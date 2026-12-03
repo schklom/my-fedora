@@ -2,14 +2,11 @@ name: bluebuild
 on:
   schedule:
     - cron:
-        "00 06 * * TUE,FRI" # build at 06:00 UTC twice a week
+        "00 06 * * *" # build at 06:00 UTC every day
         # (20 minutes after last ublue images start building)
   push:
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"
-      - "recipe.yml"
-      - "LICENSE"
-      - "butane.yaml"
     branches:
       - my-changes
 
@@ -17,10 +14,10 @@ on:
     branches:
       - my-changes
   workflow_dispatch: # allow manually triggering builds
-#concurrency:
-#  # only run one build at a time
-#  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
-#  cancel-in-progress: true
+concurrency:
+  # only run one build at a time
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
 jobs:
   bluebuild:
     name: Build Custom Image
@@ -35,9 +32,7 @@ jobs:
       matrix:
         recipe:
           # !! Add your recipes here
-          - recipe-intel.yml
-          - recipe-asus-nvidia.yml
-          #- recipe-server.yml
+          - recipe.yml
     steps:
       # the build is fully handled by the reusable github action
       - name: Build Custom Image

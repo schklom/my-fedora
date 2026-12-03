@@ -1,8 +1,0 @@
-modules:
-  - type: systemd
-    system:
-      enabled:
-        #- flatpak-automatic.service
-        - setup-grub.service
-        - systemd-timesyncd.service
-        - mullvad-daemon.service
