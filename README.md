@@ -13,14 +13,23 @@ To rebase an existing atomic Fedora installation to the latest build:
 
 - First rebase to the unsigned image, to get the proper signing keys and policies installed:
   ```
+  # either
+  bootc switch ghcr.io/schklom/my-fedora-kinoite-intel:latest
+  # or
   rpm-ostree rebase ostree-unverified-registry:ghcr.io/schklom/my-fedora-kinoite-intel:latest
   ```
   or
   ```
+  # either
+  bootc switch ghcr.io/schklom/my-fedora-kinoite-asus-nvidia:latest
+  # or
   rpm-ostree rebase ostree-unverified-registry:ghcr.io/schklom/my-fedora-kinoite-asus-nvidia:latest
   ```
   of
   ```
+  # either
+  bootc switch ghcr.io/schklom/my-fedora-server:latest
+  # or
   rpm-ostree rebase ostree-unverified-registry:ghcr.io/schklom/my-fedora-server:latest
   ```
 - Reboot to complete the rebase:
@@ -29,14 +38,23 @@ To rebase an existing atomic Fedora installation to the latest build:
   ```
 - Then rebase to the signed image, like so:
   ```
+  # either
+  bootc switch --enforce-container-sigpolicy ghcr.io/schklom/my-fedora-kinoite-intel:latest
+  # or
   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/schklom/my-fedora-kinoite-intel:latest
   ```
   or
   ```
+  # either
+  bootc switch --enforce-container-sigpolicy ghcr.io/schklom/my-fedora-kinoite-asus-nvidia:latest
+  # or
   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/schklom/my-fedora-kinoite-asus-nvidia:latest
   ```
   or
   ```
+  # either
+  bootc switch --enforce-container-sigpolicy ghcr.io/schklom/my-fedora-server:latest
+  # or
   rpm-ostree rebase ostree-image-signed:docker://ghcr.io/schklom/my-fedora-server:latest
   ```
 - Reboot again to complete the installation
